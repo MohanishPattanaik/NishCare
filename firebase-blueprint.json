@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles & Auth Records",
+      "description": "Registered app accounts, patient medical profiles, and roles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"] },
+        "avatar": { "type": "string" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastLogin": { "type": "string" },
+        "age": { "type": "number" },
+        "gender": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "allergies": { "type": "array", "items": { "type": "string" } },
+        "doctorId": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "doctors": {
+      "title": "Doctor Profiles & Schedules",
+      "description": "Clinical specialists, rooms, specializations, schedules, and leaves",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "avatar": { "type": "string" },
+        "specialization": { "type": "string" },
+        "qualifications": { "type": "string" },
+        "experienceYears": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "consultationFee": { "type": "number" },
+        "roomNumber": { "type": "string" },
+        "phone": { "type": "string" },
+        "bio": { "type": "string" },
+        "workingDays": { "type": "array", "items": { "type": "string" } },
+        "slotDurationMinutes": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "specialization"]
+    },
+    "appointments": {
+      "title": "Patient Appointments & Clinical Consultations",
+      "description": "Patient bookings, pre-visit summaries, prescriptions, and consult notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientEmail": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "status": { "type": "string" },
+        "symptoms": { "type": "string" }
+      },
+      "required": ["id", "patientId", "doctorId", "date", "timeSlot", "status"]
+    },
+    "prescriptions": {
+      "title": "Prescription Orders & Pharmacy Records",
+      "description": "Electronic prescription records linked to appointments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "appointmentId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "date": { "type": "string" },
+        "diagnosis": { "type": "string" }
+      },
+      "required": ["id", "appointmentId", "patientId", "doctorId", "date"]
+    },
+    "email_logs": {
+      "title": "Notification & Confirmation Logs",
+      "description": "Audit trail of emails and SMS dispatched to users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "to": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "sentAt": { "type": "string" }
+      },
+      "required": ["id", "to", "subject", "sentAt"]
+    }
+  },
+  "firestoreRules": {
+    "/users/{userId}": {
+      "allow read": "true",
+      "allow write": "true"
+    },
+    "/doctors/{doctorId}": {
+      "allow read": "true",
+      "allow write": "true"
+    },
+    "/appointments/{appointmentId}": {
+      "allow read": "true",
+      "allow write": "true"
+    },
+    "/prescriptions/{prescriptionId}": {
+      "allow read": "true",
+      "allow write": "true"
+    },
+    "/email_logs/{logId}": {
+      "allow read": "true",
+      "allow write": "true"
+    }
+  }
+}

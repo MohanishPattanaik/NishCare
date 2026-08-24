@@ -1,0 +1,6 @@
+{
+  "name": "NishCare",
+  "description": "Healthcare appointment platform featuring patient, doctor, and admin portals with Gemini AI symptom analysis, post-visit clinical summaries, medication reminders, slot locking, and Google Calendar & email integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
